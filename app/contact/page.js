@@ -1,0 +1,91 @@
+import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import ContactForm from "@/components/ContactForm";
+import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { company } from "@/lib/site";
+import { pageMeta, breadcrumbLd } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Contact RMark — Free IP Consultation",
+  description:
+    "Talk to RMark about trademark, patent, copyright or design registration. Call +91 80807 22422, email info@rmark.in, or message us on WhatsApp.",
+  path: "/contact",
+});
+
+const mapsQuery = encodeURIComponent("Prozone Mall, Chikhalthana, Chhatrapati Sambhajinagar, Maharashtra 431001");
+
+export default function ContactPage() {
+  const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }];
+  const items = [
+    [MapPin, "Visit us", `${company.address.line1}, ${company.address.line2} ${company.address.pin}`],
+    [Phone, "Call us", company.phone, `tel:${company.phoneRaw}`],
+    [Mail, "Email us", company.email, `mailto:${company.email}`],
+    [Clock, "Office hours", company.hours],
+  ];
+  return (
+    <>
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      <PageHero
+        eyebrow="Contact"
+        title="Let's protect"
+        accent="what you've built."
+        sub="Book a free, no-obligation consultation. Tell us about your brand and we'll tell you exactly what protection you need."
+        crumbs={crumbs}
+      />
+
+      <section className="pb-8">
+        <div className="container-x grid lg:grid-cols-12 gap-10">
+          {/* Info */}
+          <div className="lg:col-span-5 space-y-4">
+            {items.map(([Ic, label, value, href], i) => (
+              <Reveal key={label} delay={i * 70} className="card p-5 flex items-start gap-4">
+                <span className="w-11 h-11 shrink-0 rounded-xl bg-[var(--color-gold-tint)] grid place-items-center text-[var(--color-gold-deep)]">
+                  <Ic size={20} />
+                </span>
+                <div>
+                  <p className="text-xs uppercase tracking-wide text-[var(--color-muted)]">{label}</p>
+                  {href ? (
+                    <a href={href} className="text-[var(--color-ink)] font-medium hover:text-[var(--color-gold-deep)]">{value}</a>
+                  ) : (
+                    <p className="text-[var(--color-ink)] font-medium">{value}</p>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+            <Reveal delay={300}>
+              <a
+                href={`https://wa.me/${company.phoneRaw}?text=${encodeURIComponent("Hi RMark, I'd like a free consultation about IP services.")}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-gold w-full justify-center"
+              >
+                <MessageCircle size={18} /> Chat on WhatsApp
+              </a>
+            </Reveal>
+          </div>
+
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      {/* Map */}
+      <section className="pb-16">
+        <div className="container-x">
+          <Reveal className="rounded-3xl overflow-hidden border border-[var(--color-line)] h-[360px]">
+            <iframe
+              title="RMark location"
+              src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
+              className="w-full h-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
