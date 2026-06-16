@@ -119,7 +119,7 @@ export default function Home() {
               sub="We are not a do everything portal. Intellectual property is our entire focus, and that specialisation is exactly why thousands of brands trust us."
             />
             <div className="mt-10">
-              <StatStrip />
+              <StatStrip cols={2} />
             </div>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">

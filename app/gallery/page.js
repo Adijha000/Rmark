@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import CTASection from "@/components/CTASection";
@@ -12,15 +11,15 @@ export const metadata = pageMeta({
   path: "/gallery",
 });
 
-// Tiles: real founder image + tasteful placeholders to be swapped for real photos.
+// Real photos from the RMark office and events.
 const tiles = [
-  { src: "/assets/founder.jpg", caption: "Our founder", span: "row-span-2" },
-  { caption: "Client consultations" },
-  { caption: "The RMark office" },
-  { caption: "Team at work" },
-  { caption: "Trademark hearings" },
-  { caption: "Awards & recognition" },
-  { caption: "Workshops & events" },
+  { src: "/assets/gallery/gal5.jpg", caption: "The RMark team", span: "md:col-span-2 md:row-span-2" },
+  { src: "/assets/gallery/gal4.jpg", caption: "Inside the office" },
+  { src: "/assets/gallery/gal2.jpg", caption: "Client consultation" },
+  { src: "/assets/gallery/gal7.jpg", caption: "Our founder's cabin" },
+  { src: "/assets/gallery/gal1.jpg", caption: "Celebrating together" },
+  { src: "/assets/gallery/gal6.jpg", caption: "A moment at work" },
+  { src: "/assets/gallery/gal3.jpg", caption: "Team celebrations" },
 ];
 
 export default function GalleryPage() {
@@ -37,30 +36,22 @@ export default function GalleryPage() {
       />
 
       <section className="pb-8">
-        <div className="container-x grid grid-cols-2 md:grid-cols-3 auto-rows-[200px] gap-4">
+        <div className="container-x grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[200px] gap-4">
           {tiles.map((t, i) => (
             <Reveal
               key={i}
-              delay={i * 60}
+              delay={i * 70}
+              variant="scale"
               className={`relative rounded-2xl overflow-hidden bg-[var(--color-panel)] border border-[var(--color-line)] group ${t.span || ""}`}
             >
-              {t.src ? (
-                <Image src={t.src} alt={t.caption} fill className="object-cover object-top group-hover:scale-105 transition duration-500" />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[var(--color-panel)] to-[var(--color-panel-2)]">
-                  <ImageIcon size={40} className="text-[var(--color-muted)]/60" />
-                </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+              <Image src={t.src} alt={t.caption} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition duration-700" />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500" style={{ background: "linear-gradient(180deg, transparent 40%, rgba(8,8,10,0.85))" }} />
+              <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition duration-500">
                 <p className="text-white text-sm font-medium">{t.caption}</p>
               </div>
+              <div className="absolute inset-0 ring-1 ring-inset ring-transparent group-hover:ring-[rgba(212,175,55,0.4)] transition duration-500 rounded-2xl" />
             </Reveal>
           ))}
-        </div>
-        <div className="container-x mt-8">
-          <p className="text-xs text-[var(--color-muted)] text-center">
-            Placeholders shown. Send us your office and event photos and we will populate the gallery.
-          </p>
         </div>
       </section>
 

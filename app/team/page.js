@@ -26,6 +26,19 @@ export default function TeamPage() {
         crumbs={crumbs}
       />
 
+      {/* Real team group photo */}
+      <section className="pb-12">
+        <div className="container-x">
+          <Reveal variant="scale" className="relative rounded-3xl overflow-hidden border border-[var(--color-line)] aspect-[16/7]">
+            <Image src="/assets/gallery/gal5.jpg" alt="The RMark team" fill priority sizes="100vw" className="object-cover object-top" />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 45%, rgba(8,8,10,0.85))" }} />
+            <div className="absolute bottom-0 inset-x-0 p-6 md:p-10">
+              <p className="serif-accent text-lg md:text-2xl">One team, entirely focused on protecting your brand.</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="pb-8">
         <div className="container-x grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map(([role, bio, photo], i) => (
