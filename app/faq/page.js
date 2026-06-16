@@ -15,9 +15,9 @@ export const metadata = pageMeta({
 });
 
 const general = [
-  ["Do I really need to register my trademark?", "Registration isn't legally mandatory, but it is what gives you enforceable, exclusive rights. Without it, stopping a copycat is far harder and more expensive. For any brand you plan to grow, registration is one of the best-value protections available."],
+  ["Do I really need to register my trademark?", "Registration is not legally mandatory, but it is what gives you enforceable, exclusive rights. Without it, stopping a copycat is far harder and more expensive. For any brand you plan to grow, registration is one of the best value protections available."],
   ["Can RMark help businesses outside Maharashtra?", "Absolutely. Intellectual property in India is registered at the national level, so we serve clients in every state. Most of the process is handled online, so your location is never a barrier."],
-  ["How is your pricing structured?", "Transparently. Your quote depends on the service, the number of trademark classes and whether you qualify for the government's reduced fee (individuals, startups and MSMEs do). We share a clear, itemised quote before you commit — no hidden charges."],
+  ["How is your pricing structured?", "Transparently. Your quote depends on the service, the number of trademark classes and whether you qualify for the government's reduced fee, which individuals, startups and MSMEs do. We share a clear, itemised quote before you commit, with no hidden charges."],
   ["What if my application is objected to?", "Objections are common and rarely fatal. We draft and file a reasoned reply, and represent you at a hearing if needed. Our experience with examination reports is a big part of our 98% success rate."],
 ];
 
@@ -32,7 +32,7 @@ export default function FAQPage() {
         eyebrow="FAQ"
         title="Your questions about IP,"
         accent="answered clearly."
-        sub="Everything founders and businesses ask us most — in plain language. Still stuck? Our assistant in the corner is here to help."
+        sub="Everything founders and businesses ask us most, in plain language. Still stuck? Our assistant in the corner is here to help."
         crumbs={crumbs}
       />
 

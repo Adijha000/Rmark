@@ -8,8 +8,8 @@ import { team } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Our Team — IP Experts at RMark",
-  description: "Meet the trademark attorneys, patent specialists and client-success experts behind RMark.",
+  title: "Our Team · IP Experts at RMark",
+  description: "Meet the trademark attorneys, patent specialists and client success experts behind RMark.",
   path: "/team",
 });
 
@@ -22,7 +22,7 @@ export default function TeamPage() {
         eyebrow="Our team"
         title="The specialists behind"
         accent="every filing."
-        sub="A focused team of IP professionals who live and breathe trademarks, patents and brand protection — and treat your brand like their own."
+        sub="A focused team of IP professionals who live and breathe trademarks, patents and brand protection, and treat your brand like their own."
         crumbs={crumbs}
       />
 
@@ -30,11 +30,11 @@ export default function TeamPage() {
         <div className="container-x grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {team.map(([role, bio, photo], i) => (
             <Reveal key={role} delay={i * 80} className="card card-hover overflow-hidden">
-              <div className="aspect-[4/5] bg-[var(--color-sand)] relative grid place-items-center">
+              <div className="aspect-[4/5] bg-[var(--color-panel-2)] relative grid place-items-center">
                 {photo ? (
                   <Image src={photo} alt={role} fill className="object-cover object-top" />
                 ) : (
-                  <User size={56} className="text-[var(--color-sand-deep)]" />
+                  <User size={56} className="text-[var(--color-line)]" />
                 )}
               </div>
               <div className="p-5">

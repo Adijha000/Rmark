@@ -9,15 +9,15 @@ const clients = [
   ["Food & FMCG", Utensils],
 ];
 
-// A marquee of the kinds of clients RMark serves (honest, no fake brand logos).
+// Marquee of the kinds of clients RMark serves (honest, no fabricated brand logos).
 export default function TrustBar() {
   const row = [...clients, ...clients];
   return (
-    <div className="relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-      <div className="marquee-track gap-10">
+    <div className="relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div className="marquee-track gap-12">
         {row.map(([label, Ic], i) => (
-          <div key={i} className="flex items-center gap-2.5 text-[var(--color-muted)] whitespace-nowrap">
-            <Ic size={18} className="text-[var(--color-gold-deep)]" />
+          <div key={i} className="flex items-center gap-2.5 text-[var(--color-muted)] whitespace-nowrap hover:text-[var(--color-gold-light)] transition">
+            <Ic size={18} className="text-[var(--color-gold)]" />
             <span className="text-sm font-medium">{label}</span>
           </div>
         ))}

@@ -1,35 +1,41 @@
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
-import { Instrument_Serif, Fira_Code } from "next/font/google";
+import { Inter, Sora, Fraunces } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
+import ScrollProgress from "@/components/ScrollProgress";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd, SITE_URL } from "@/lib/seo";
 
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const fira = Fira_Code({
-  weight: ["400", "500"],
+const sora = Sora({
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-fira",
+  variable: "--font-sora",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  weight: ["400", "500"],
+  style: ["italic", "normal"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RMark — Trademark, Patent & IP Registration in India",
+    default: "RMark · Trademark, Patent & IP Registration in India",
     template: "%s · RMark",
   },
   description:
-    "RMark is India's trusted intellectual property firm — trademark, patent, copyright and design registration, IP litigation and ISO certification. 12+ years, 8,500+ trademarks filed.",
+    "RMark is India's trusted intellectual property firm. Trademark, patent, copyright and design registration, IP litigation and ISO certification. 12+ years and 8,500+ trademarks filed.",
   keywords: [
     "trademark registration India",
     "patent registration",
@@ -45,9 +51,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${instrument.variable} ${fira.variable}`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable} ${fraunces.variable}`}>
       <body>
         <JsonLd data={organizationLd()} />
+        <ScrollProgress />
         <Navbar />
         <main>{children}</main>
         <Footer />

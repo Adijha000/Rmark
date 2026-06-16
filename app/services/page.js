@@ -8,7 +8,7 @@ import { services, howItWorks } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "IP Services — Trademark, Patent, Copyright, Design, ISO",
+  title: "IP Services · Trademark, Patent, Copyright, Design, ISO",
   description:
     "Explore RMark's intellectual property services: trademark, patent, copyright and design registration, IP litigation and ISO certification across India.",
   path: "/services",

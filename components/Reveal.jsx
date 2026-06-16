@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ children, delay = 0, className = "", as: Tag = "div" }) {
+// variant: up | scale | blur | left | right
+export default function Reveal({ children, delay = 0, variant = "up", className = "", as: Tag = "div" }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -15,7 +16,7 @@ export default function Reveal({ children, delay = 0, className = "", as: Tag = 
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -50px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -24,7 +25,7 @@ export default function Reveal({ children, delay = 0, className = "", as: Tag = 
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal ${variant} ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

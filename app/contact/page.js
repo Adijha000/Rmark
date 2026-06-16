@@ -7,7 +7,7 @@ import { company } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact RMark — Free IP Consultation",
+  title: "Contact RMark · Free IP Consultation",
   description:
     "Talk to RMark about trademark, patent, copyright or design registration. Call +91 80807 22422, email info@rmark.in, or message us on WhatsApp.",
   path: "/contact",
@@ -30,7 +30,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let's protect"
         accent="what you've built."
-        sub="Book a free, no-obligation consultation. Tell us about your brand and we'll tell you exactly what protection you need."
+        sub="Book a free consultation with no obligation. Tell us about your brand and we will tell you exactly what protection you need."
         crumbs={crumbs}
       />
 

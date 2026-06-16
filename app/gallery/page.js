@@ -7,8 +7,8 @@ import JsonLd from "@/components/JsonLd";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Gallery — RMark Office & Moments",
-  description: "A look inside RMark — our office, our team and moments with the clients we've helped protect.",
+  title: "Gallery · RMark Office & Moments",
+  description: "A look inside RMark, our office, our team and moments with the clients we have helped protect.",
   path: "/gallery",
 });
 
@@ -42,13 +42,13 @@ export default function GalleryPage() {
             <Reveal
               key={i}
               delay={i * 60}
-              className={`relative rounded-2xl overflow-hidden bg-[var(--color-sand)] group ${t.span || ""}`}
+              className={`relative rounded-2xl overflow-hidden bg-[var(--color-panel)] border border-[var(--color-line)] group ${t.span || ""}`}
             >
               {t.src ? (
                 <Image src={t.src} alt={t.caption} fill className="object-cover object-top group-hover:scale-105 transition duration-500" />
               ) : (
-                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[var(--color-sand)] to-[var(--color-sand-deep)]">
-                  <ImageIcon size={40} className="text-[var(--color-muted)]/50" />
+                <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[var(--color-panel)] to-[var(--color-panel-2)]">
+                  <ImageIcon size={40} className="text-[var(--color-muted)]/60" />
                 </div>
               )}
               <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
@@ -59,7 +59,7 @@ export default function GalleryPage() {
         </div>
         <div className="container-x mt-8">
           <p className="text-xs text-[var(--color-muted)] text-center">
-            Placeholders shown — send us your office and event photos and we'll populate the gallery.
+            Placeholders shown. Send us your office and event photos and we will populate the gallery.
           </p>
         </div>
       </section>

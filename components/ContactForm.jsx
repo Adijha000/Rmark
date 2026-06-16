@@ -68,7 +68,7 @@ export default function ContactForm() {
 }
 
 const inputCls =
-  "w-full bg-[var(--color-bg)] border border-[var(--color-line)] rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[var(--color-gold)] transition";
+  "w-full bg-[var(--color-bg)] border border-[var(--color-line)] rounded-xl px-4 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] outline-none focus:border-[var(--color-gold)] transition [color-scheme:dark]";
 
 function Field({ label, required, children }) {
   return (

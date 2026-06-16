@@ -60,7 +60,7 @@ export default async function ServicePage({ params }) {
             </Reveal>
           </div>
           <Reveal delay={120} className="lg:col-span-5">
-            <div className="card p-6 md:p-7 bg-[var(--color-sand)]">
+            <div className="card card-glow p-6 md:p-7 bg-[var(--color-panel-2)]">
               <p className="eyebrow mb-4">At a glance</p>
               <dl className="space-y-4">
                 {s.facts.map(([k, v]) => (
@@ -94,7 +94,7 @@ export default async function ServicePage({ params }) {
       </section>
 
       {/* Process */}
-      <section className="section bg-[var(--color-sand)]">
+      <section className="section bg-[var(--color-bg-2)]">
         <div className="container-x">
           <SectionHeading center eyebrow="The process" title="How we get you" accent="protected." />
           <div className="mt-14">
