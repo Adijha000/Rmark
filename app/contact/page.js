@@ -7,9 +7,9 @@ import { company } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Contact RMark · Free IP Consultation",
+  title: "Contact TrademarkIndia · Free IP Consultation",
   description:
-    "Talk to RMark about trademark, patent, copyright or design registration. Call +91 80807 22422, email info@rmark.in, or message us on WhatsApp.",
+    "Talk to TrademarkIndia about trademark, patent, copyright or design registration. Call +91 80807 22422, email info@trademarkindia.co, or message us on WhatsApp.",
   path: "/contact",
 });
 
@@ -55,7 +55,7 @@ export default function ContactPage() {
             ))}
             <Reveal delay={300}>
               <a
-                href={`https://wa.me/${company.phoneRaw}?text=${encodeURIComponent("Hi RMark, I'd like a free consultation about IP services.")}`}
+                href={`https://wa.me/${company.phoneRaw}?text=${encodeURIComponent("Hi TrademarkIndia, I'd like a free consultation about IP services.")}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-gold w-full justify-center"
@@ -77,7 +77,7 @@ export default function ContactPage() {
         <div className="container-x">
           <Reveal className="rounded-3xl overflow-hidden border border-[var(--color-line)] h-[360px]">
             <iframe
-              title="RMark location"
+              title="TrademarkIndia location"
               src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
               className="w-full h-full"
               loading="lazy"

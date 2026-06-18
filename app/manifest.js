@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: "RMark Trademark Co.",
-    short_name: "RMark",
+    name: "TrademarkIndia.co",
+    short_name: "TrademarkIndia",
     description: "India's trusted intellectual property firm for trademark, patent, copyright and design registration.",
     start_url: "/",
     display: "standalone",

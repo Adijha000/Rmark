@@ -4,7 +4,7 @@ import { company } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Disclaimer",
-  description: "Important information about the nature of RMark's services.",
+  description: "Important information about the nature of TrademarkIndia's services.",
   path: "/disclaimer",
 });
 

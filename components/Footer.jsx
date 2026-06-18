@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import Icon from "./Icon";
+import Logo from "./Logo";
 import { company, services, nav, socials } from "@/lib/site";
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container-x py-16 md:py-20 grid gap-12 md:grid-cols-12">
         {/* Brand */}
         <div className="md:col-span-4">
-          <Image src="/assets/logo-white.png" alt="RMark Trademark Co." width={600} height={250} className="h-10 w-auto" />
+          <Logo variant="light" />
           <p className="mt-6 text-sm leading-relaxed max-w-xs text-[var(--color-body)]">
             {company.tagline}. India's trusted partner for trademark, patent, copyright and design protection for over twelve years.
           </p>

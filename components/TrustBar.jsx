@@ -9,7 +9,7 @@ const clients = [
   ["Food & FMCG", Utensils],
 ];
 
-// Marquee of the kinds of clients RMark serves (honest, no fabricated brand logos).
+// Marquee of the kinds of clients TrademarkIndia serves (honest, no fabricated brand logos).
 export default function TrustBar() {
   const row = [...clients, ...clients];
   return (

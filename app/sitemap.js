@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap() {
   const now = new Date();
-  const routes = ["", "/about", "/team", "/services", "/gallery", "/faq", "/contact", "/privacy", "/terms", "/disclaimer"];
+  const routes = ["", "/about", "/team", "/services", "/faq", "/contact", "/privacy", "/terms", "/disclaimer"];
   const staticPages = routes.map((r) => ({
     url: `${SITE_URL}${r}`,
     lastModified: now,

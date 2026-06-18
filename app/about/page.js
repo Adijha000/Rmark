@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Target, Eye, Heart } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import StatStrip from "@/components/StatStrip";
@@ -12,9 +12,9 @@ import { whyChooseUs } from "@/lib/site";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About RMark · India's Trusted IP Firm",
+  title: "About TrademarkIndia · India's Trusted IP Firm",
   description:
-    "For over 12 years RMark has helped 5,000+ businesses protect their brands through trademark, patent, copyright and design registration across India.",
+    "For over 12 years TrademarkIndia has helped 5,000+ businesses protect their brands through trademark, patent, copyright and design registration across India.",
   path: "/about",
 });
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title="We make intellectual property"
         accent="simple, safe & ownable."
-        sub="RMark is an intellectual property firm built on a single belief: every business, no matter its size, deserves expert and honest protection for the ideas that make it unique."
+        sub="TrademarkIndia is an intellectual property firm built on a single belief: every business, no matter its size, deserves expert and honest protection for the ideas that make it unique."
         crumbs={crumbs}
       />
 
@@ -35,17 +35,23 @@ export default function AboutPage() {
       <section className="pb-8">
         <div className="container-x grid lg:grid-cols-12 gap-14 items-center">
           <Reveal variant="left" className="lg:col-span-6">
-            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-3xl overflow-hidden bg-[var(--color-panel)] border border-[var(--color-line)]">
-              <div className="absolute -inset-6 rounded-full pulse-glow" style={{ background: "radial-gradient(circle at 50% 30%, rgba(212,175,55,0.18), transparent 60%)" }} />
-              <Image src="/assets/founder.jpg" alt="RMark founder" fill className="object-cover object-top" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 55%, rgba(8,8,10,0.55))" }} />
+            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-3xl overflow-hidden grad-border grid place-items-center">
+              <div className="absolute inset-0 pulse-glow" style={{ background: "radial-gradient(circle at 50% 35%, rgba(212,175,55,0.18), transparent 60%)" }} />
+              <span className="absolute -top-10 -right-6 font-serif italic text-[16rem] leading-none text-[rgba(212,175,55,0.06)] select-none">®</span>
+              <div className="relative text-center px-8">
+                <LogoMark className="w-24 h-24 mx-auto" />
+                <p className="mt-6 font-display font-bold text-2xl">
+                  <span className="text-[var(--color-ink)]">TrademarkIndia</span><span className="gold-text">.co</span>
+                </p>
+                <p className="mt-2 text-sm text-[var(--color-muted)]">Protecting your brand, securing your future.</p>
+              </div>
             </div>
           </Reveal>
           <div className="lg:col-span-6">
             <SectionHeading eyebrow="Our story" title="Twelve years of protecting" accent="India's brands." />
             <div className="mt-6 space-y-4 text-[var(--color-body)] leading-relaxed">
               <p>
-                RMark began with a frustration that many founders know well: protecting your own brand felt confusing, slow and unnecessarily expensive. We set out to fix that and to make world class intellectual property advice accessible to startups, MSMEs and established businesses alike.
+                TrademarkIndia began with a frustration that many founders know well: protecting your own brand felt confusing, slow and unnecessarily expensive. We set out to fix that and to make world class intellectual property advice accessible to startups, MSMEs and established businesses alike.
               </p>
               <p>
                 Over the past twelve years we have filed more than 8,500 trademarks and guided over 5,000 clients through trademark, patent, copyright and design registration, IP disputes and ISO certification. Headquartered in Ch. Sambhajinagar, Maharashtra, we serve clients across every state in India.
@@ -88,7 +94,7 @@ export default function AboutPage() {
       {/* Why us */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading center eyebrow="Why choose RMark" title="What working with us" accent="actually feels like." />
+          <SectionHeading center eyebrow="Why choose TrademarkIndia" title="What working with us" accent="actually feels like." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
             {whyChooseUs.map(([icon, title, desc], i) => (
               <Reveal key={title} delay={i * 70} variant="up" className="card card-glow p-6">

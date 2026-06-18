@@ -31,11 +31,11 @@ const fraunces = Fraunces({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RMark · Trademark, Patent & IP Registration in India",
-    template: "%s · RMark",
+    default: "TrademarkIndia · Trademark, Patent & IP Registration in India",
+    template: "%s · TrademarkIndia",
   },
   description:
-    "RMark is India's trusted intellectual property firm. Trademark, patent, copyright and design registration, IP litigation and ISO certification. 12+ years and 8,500+ trademarks filed.",
+    "TrademarkIndia is India's trusted intellectual property firm. Trademark, patent, copyright and design registration, IP litigation and ISO certification. 12+ years and 8,500+ trademarks filed.",
   keywords: [
     "trademark registration India",
     "patent registration",
@@ -43,7 +43,7 @@ export const metadata = {
     "design registration",
     "IP litigation",
     "ISO certification",
-    "RMark",
+    "TrademarkIndia",
   ],
   icons: { icon: "/favicon.ico" },
   alternates: { canonical: SITE_URL },

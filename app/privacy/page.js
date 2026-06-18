@@ -4,7 +4,7 @@ import { company } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Privacy Policy",
-  description: "How RMark collects, uses and protects your personal information.",
+  description: "How TrademarkIndia collects, uses and protects your personal information.",
   path: "/privacy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       updated="June 2026"
       crumbs={[{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy" }]}
       sections={[
-        ["Introduction", `This Privacy Policy explains how ${company.legalName} ("RMark", "we", "us") collects, uses and safeguards the information you share with us when you use our website or engage our intellectual property services.`],
+        ["Introduction", `This Privacy Policy explains how ${company.legalName} ("TrademarkIndia", "we", "us") collects, uses and safeguards the information you share with us when you use our website or engage our intellectual property services.`],
         ["Information we collect", "We collect information you provide directly, such as your name, phone number, email address, business details and the documents required to file your applications. We also collect basic technical data, such as your browser type and pages visited, to improve our website."],
         ["How we use your information", "We use your information to provide and manage our services, prepare and file applications on your behalf, communicate with you about your matters, respond to enquiries, and comply with our legal obligations. We do not sell your personal information to third parties."],
         ["Sharing your information", "We share information only as needed to deliver our services, for example with the relevant government registries such as the Trade Marks Registry or Patent Office, and with professional partners bound by confidentiality. We may also disclose information where required by law."],

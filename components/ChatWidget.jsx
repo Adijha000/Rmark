@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Phone } from "lucide-react";
 import { getResponse, greeting, suggestions } from "@/lib/chatbot";
+import { LogoMark } from "./Logo";
 import { company } from "@/lib/site";
 
 const WA = (text) =>
-  `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(text || "Hi RMark, I would like to know more about your IP services.")}`;
+  `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(text || "Hi TrademarkIndia, I would like to know more about your IP services.")}`;
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -42,7 +43,7 @@ export default function ChatWidget() {
       {/* Launcher */}
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close chat" : "Chat with RMark"}
+        aria-label={open ? "Close chat" : "Chat with TrademarkIndia"}
         className="fixed bottom-5 right-5 z-[60] w-15 h-15 w-[60px] h-[60px] rounded-full grid place-items-center transition hover:scale-105"
         style={{ background: "linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep))", boxShadow: "0 12px 36px -8px rgba(212,175,55,0.6)" }}
       >
@@ -56,9 +57,9 @@ export default function ChatWidget() {
         <div className="fixed bottom-24 right-5 z-[60] w-[min(390px,calc(100vw-2.5rem))] h-[min(600px,calc(100vh-8rem))] flex flex-col rounded-3xl overflow-hidden shadow-2xl pop-in grad-border">
           {/* Header */}
           <div className="px-5 py-4 flex items-center gap-3 border-b border-[var(--color-line)] bg-[var(--color-panel-2)]">
-            <div className="relative w-11 h-11 rounded-full grid place-items-center font-serif italic text-xl text-[#161200]" style={{ background: "linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep))" }}>R</div>
+            <div className="relative w-11 h-11 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.4)]"><LogoMark className="w-7 h-7" /></div>
             <div className="flex-1">
-              <p className="font-semibold text-[15px] leading-tight text-[var(--color-ink)]">RMark Assistant</p>
+              <p className="font-semibold text-[15px] leading-tight text-[var(--color-ink)]">TrademarkIndia Assistant</p>
               <p className="text-xs text-[var(--color-muted)] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400" /> Typically replies instantly
               </p>

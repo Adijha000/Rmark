@@ -10,7 +10,7 @@ export default function ContactForm() {
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const waText = () =>
-    `Hi RMark, I'd like help with ${form.service}.%0A%0AName: ${form.name}%0APhone: ${form.phone}%0AEmail: ${form.email}%0A%0A${form.message}`;
+    `Hi TrademarkIndia, I'd like help with ${form.service}.%0A%0AName: ${form.name}%0APhone: ${form.phone}%0AEmail: ${form.email}%0A%0A${form.message}`;
 
   const submit = (e) => {
     e.preventDefault();
