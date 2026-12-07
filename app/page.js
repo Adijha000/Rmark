@@ -13,6 +13,7 @@ import TrustBar from "@/components/TrustBar";
 import CTASection from "@/components/CTASection";
 import Icon from "@/components/Icon";
 import IndiaPresenceMap from "@/components/IndiaPresenceMap";
+import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks } from "@/lib/site";
 
 export default function Home() {
@@ -48,6 +49,9 @@ export default function Home() {
                   <CheckCircle2 size={16} className="text-[var(--color-gold)]" /> {t}
                 </span>
               ))}
+            </Reveal>
+            <Reveal delay={400} variant="up" className="mt-9 max-w-xl">
+              <QuickEnquiry />
             </Reveal>
           </div>
 

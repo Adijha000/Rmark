@@ -3,6 +3,7 @@ import { Inter, Sora, Fraunces } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
 import ScrollProgress from "@/components/ScrollProgress";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd, SITE_URL } from "@/lib/seo";
@@ -56,9 +57,10 @@ export default function RootLayout({ children }) {
         <JsonLd data={organizationLd()} />
         <ScrollProgress />
         <Navbar />
-        <main>{children}</main>
+        <main className="pb-[52px] lg:pb-0">{children}</main>
         <Footer />
         <ChatWidget />
+        <StickyMobileCTA />
       </body>
     </html>
   );

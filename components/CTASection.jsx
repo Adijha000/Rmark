@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import CTAButton from "./CTAButton";
 import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
@@ -26,6 +27,10 @@ export default function CTASection({
               {company.phone}
             </CTAButton>
           </div>
+          <p className="relative mt-7 flex items-center justify-center gap-2 text-xs text-[var(--color-muted)]">
+            <ShieldCheck size={14} className="text-[var(--color-gold)]" />
+            No obligation · We reply within 2 business hours · 5,000+ brands protected
+          </p>
         </Reveal>
       </div>
     </section>

@@ -44,7 +44,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Chat with TrademarkIndia"}
-        className="fixed bottom-5 right-5 z-[60] w-15 h-15 w-[60px] h-[60px] rounded-full grid place-items-center transition hover:scale-105"
+        className="fixed bottom-20 lg:bottom-5 right-5 z-[60] w-15 h-15 w-[60px] h-[60px] rounded-full grid place-items-center transition hover:scale-105"
         style={{ background: "linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep))", boxShadow: "0 12px 36px -8px rgba(212,175,55,0.6)" }}
       >
         {!open && <span className="absolute inset-0 rounded-full ping-ring" style={{ background: "rgba(212,175,55,0.4)" }} />}
@@ -54,7 +54,7 @@ export default function ChatWidget() {
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-24 right-5 z-[60] w-[min(390px,calc(100vw-2.5rem))] h-[min(600px,calc(100vh-8rem))] flex flex-col rounded-3xl overflow-hidden shadow-2xl pop-in grad-border">
+        <div className="fixed bottom-[8.5rem] lg:bottom-24 right-5 z-[60] w-[min(390px,calc(100vw-2.5rem))] h-[min(600px,calc(100vh-11rem))] lg:h-[min(600px,calc(100vh-8rem))] flex flex-col rounded-3xl overflow-hidden shadow-2xl pop-in grad-border">
           {/* Header */}
           <div className="px-5 py-4 flex items-center gap-3 border-b border-[var(--color-line)] bg-[var(--color-panel-2)]">
             <div className="relative w-11 h-11 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.4)]"><LogoMark className="w-7 h-7" /></div>
