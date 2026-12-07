@@ -14,7 +14,7 @@ export default function ChatWidget() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with TrademarkIndia on WhatsApp"
-      className="fixed bottom-20 lg:bottom-5 right-5 z-[60] w-[60px] h-[60px] rounded-full grid place-items-center transition hover:scale-105"
+      className="hidden lg:grid fixed bottom-5 right-5 z-[60] w-[60px] h-[60px] rounded-full place-items-center transition hover:scale-105"
       style={{ background: "linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep))", boxShadow: "0 12px 36px -8px rgba(212,175,55,0.6)" }}
     >
       <span className="absolute inset-0 rounded-full ping-ring" style={{ background: "rgba(212,175,55,0.4)" }} />
