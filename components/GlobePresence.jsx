@@ -155,7 +155,7 @@ export default function GlobePresence() {
         .labelLat("lat")
         .labelLng("lng")
         .labelText((d) => d.short)
-        .labelSize((d) => (d.hq ? 1.1 : 0.85))
+        .labelSize((d) => (d.hq ? 0.62 : 0.48))
         .labelColor((d) => (d.hq ? COLORS.hq : "rgba(245,242,235,0.95)"))
         .labelDotRadius(0)
         .labelAltitude(0.015)
@@ -179,7 +179,7 @@ export default function GlobePresence() {
       world.controls().enablePan = false;
 
       // Fixed, zoomed-in view centered on India — no auto-rotation.
-      world.pointOfView({ lat: 22, lng: 79, altitude: 1.3 }, 0);
+      world.pointOfView({ lat: 22, lng: 79, altitude: 1.7 }, 0);
 
       // Ctrl/Cmd + scroll → zoom via altitude; plain scroll left for the page.
       const canvas = host.querySelector("canvas");
