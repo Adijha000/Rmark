@@ -16,36 +16,17 @@ import Icon from "@/components/Icon";
 import IndiaGlobe from "@/components/IndiaGlobe";
 import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks, team } from "@/lib/site";
-import { images } from "@/lib/images";
 
 export default function Home() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
-      {/* Full-bleed photographic backdrop with the Lady Justice statue overlapping
-          on the left, headline/CTA block anchored right — matches the reference
-          composition the client supplied. */}
-      <section className="relative pt-36 md:pt-44 pb-16 md:pb-24 overflow-hidden min-h-[640px] md:min-h-[780px] flex items-center">
-        {/* background photo, darkened and blurred for text legibility */}
-        <div className="absolute inset-0">
-          <Image
-            src={images.officeMeeting.src}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center scale-105"
-            style={{ filter: "blur(2px) saturate(0.7)" }}
-            priority
-            aria-hidden
-          />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(8,8,10,0.97) 0%, rgba(8,8,10,0.93) 28%, rgba(8,8,10,0.74) 48%, rgba(8,8,10,0.55) 64%, rgba(8,8,10,0.82) 100%)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, var(--color-bg) 0%, transparent 18%, transparent 82%, var(--color-bg) 100%)" }} />
-        </div>
+      <section className="relative pt-32 md:pt-44 pb-20 md:pb-28 overflow-hidden">
         <GlowOrbs />
 
         <div className="container-x relative grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
           {/* Lady Justice — dramatic statue photography, anchors the brand's legal credibility */}
-          <Reveal delay={120} variant="scale" className="order-2 lg:order-1 lg:col-span-5 relative mx-auto w-full max-w-[420px]">
+          <Reveal delay={220} variant="scale" className="order-2 lg:col-span-5 relative mx-auto w-full max-w-[420px]">
             <div className="relative aspect-[560/900] w-full">
               {/* ambient gold glow behind the statue */}
               <div className="absolute -inset-10 rounded-[3rem]" style={{ background: "radial-gradient(55% 65% at 50% 40%, rgba(212,175,55,0.3), transparent 72%)", filter: "blur(36px)" }} />
@@ -70,7 +51,7 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="order-1 lg:col-span-7">
             <Reveal variant="up">
               <span className="pill"><ShieldCheck size={14} /> 12+ years · 8,500+ trademarks filed</span>
             </Reveal>
@@ -100,28 +81,6 @@ export default function Home() {
             <Reveal delay={400} variant="up" className="mt-9 max-w-xl">
               <QuickEnquiry />
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- QUICK LINKS STRIP ---------------- */}
-      <section className="border-y border-[var(--color-line)] bg-[var(--color-bg-2)]">
-        <div className="container-x py-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 divide-x divide-[var(--color-line)]">
-            {[
-              { icon: "Scale", title: "Our Services", desc: "IP solutions for every brand.", href: "/services" },
-              { icon: "Building2", title: "About Us", desc: "Learn about our firm and values.", href: "/about" },
-              { icon: "TrendingUp", title: "Success Stories", desc: "8,500+ trademarks filed to date.", href: "/about" },
-              { icon: "Mail", title: "Contact Us", desc: "Talk to our IP team today.", href: "/contact" },
-            ].map(({ icon, title, desc, href }, i) => (
-              <Reveal key={title} delay={i * 80} variant="up">
-                <CTAButton href={href} variant="ghost" className="!flex-col !items-start !gap-0 !p-0 !whitespace-normal !overflow-visible h-auto w-full text-left">
-                  <span className="chip w-11 h-11 mb-4"><Icon name={icon} size={20} /></span>
-                  <h3 className="text-[var(--color-ink)] font-semibold text-base border-b border-[var(--color-gold-deep)] pb-2 mb-2 inline-block whitespace-normal">{title}</h3>
-                  <p className="text-sm text-[var(--color-body)] leading-snug whitespace-normal">{desc}</p>
-                </CTAButton>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
