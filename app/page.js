@@ -39,9 +39,12 @@ export default function Home() {
                 priority
               />
               {/* floating success-rate badge */}
-              <div className="absolute bottom-[30%] left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap z-10">
+              <div
+                className="absolute bottom-[30%] left-1/2 -translate-x-1/2 !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap z-10 border border-[rgba(212,175,55,0.35)]"
+                style={{ background: "rgba(10,9,7,0.92)", backdropFilter: "blur(12px)" }}
+              >
                 <span className="gold-text text-lg font-bold font-display">98%</span>
-                <span className="text-xs text-[var(--color-body)]">success rate</span>
+                <span className="text-xs text-white/80">success rate</span>
               </div>
             </div>
           </Reveal>
