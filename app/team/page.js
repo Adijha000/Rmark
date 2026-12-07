@@ -39,11 +39,6 @@ export default function TeamPage() {
             </Reveal>
           ))}
         </div>
-        <div className="container-x mt-10">
-          <p className="text-xs text-[var(--color-muted)] text-center">
-            Share your team members' names and we will add them here.
-          </p>
-        </div>
       </section>
 
       <CTASection title="Want to work with people who" accent="actually care?" />
