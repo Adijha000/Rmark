@@ -57,43 +57,50 @@ export default function Home() {
             </Reveal>
           </div>
 
-          {/* Brand monogram in animated gold rings */}
-          <Reveal delay={220} variant="scale" className="lg:col-span-5 relative mx-auto">
-            <div className="relative w-[320px] h-[320px] md:w-[400px] md:h-[400px] grid place-items-center">
-              {/* glow */}
-              <div className="absolute inset-10 rounded-full" style={{ background: "radial-gradient(circle, rgba(212,175,55,0.4), transparent 70%)", filter: "blur(40px)" }} />
-              {/* rotating dashed ring */}
-              <svg className="absolute inset-0 w-full h-full spin-slow" viewBox="0 0 100 100" fill="none" aria-hidden>
-                <circle cx="50" cy="50" r="48" stroke="url(#hg)" strokeWidth="0.5" strokeDasharray="3 4" />
-                <defs>
-                  <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#f0d27a" />
-                    <stop offset="100%" stopColor="#b8902e" stopOpacity="0.15" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-6 rounded-full border border-[rgba(212,175,55,0.18)] spin-rev" />
-              {/* inner disc: real client-work photography, not a stock illustration */}
-              <div className="relative w-[62%] h-[62%] rounded-full overflow-hidden glass">
+          {/* Editorial photo composition */}
+          <Reveal delay={220} variant="scale" className="lg:col-span-5 relative mx-auto w-full max-w-[440px]">
+            <div className="relative aspect-[4/5] w-full">
+              {/* ambient glow */}
+              <div className="absolute -inset-6 rounded-[2rem]" style={{ background: "radial-gradient(60% 60% at 50% 35%, rgba(212,175,55,0.28), transparent 72%)", filter: "blur(30px)" }} />
+
+              {/* main framed portrait */}
+              <div className="absolute inset-0 rounded-[1.75rem] overflow-hidden grad-border shadow-2xl">
                 <Image
-                  src={images.officeMeeting.src}
-                  alt={images.officeMeeting.alt}
+                  src={images.heroPortrait.src}
+                  alt={images.heroPortrait.alt}
                   fill
-                  sizes="(min-width: 768px) 248px, 198px"
+                  sizes="(min-width: 1024px) 440px, 80vw"
                   className="object-cover"
                   priority
                 />
-                <div className="absolute inset-0" style={{ background: "radial-gradient(circle, transparent 55%, rgba(8,8,10,0.55) 100%)" }} />
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.4)]">
-                  <LogoMark className="w-5 h-5" />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(185deg, transparent 55%, rgba(8,8,10,0.75) 100%)" }} />
+                {/* logo chip, bottom-left of the main image */}
+                <div className="absolute bottom-5 left-5 w-11 h-11 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.45)]">
+                  <LogoMark className="w-6 h-6" />
                 </div>
+                <p className="absolute bottom-6 left-20 right-5 text-sm text-white/90 font-medium">
+                  Trusted counsel for founders &amp; brands
+                </p>
               </div>
+
+              {/* secondary accent photo, overlapping top-right */}
+              <div className="absolute -top-8 -right-8 w-[42%] aspect-square rounded-2xl overflow-hidden border-2 border-[var(--color-bg)] shadow-xl float-slow hidden sm:block">
+                <Image
+                  src={images.heroBuilding.src}
+                  alt={images.heroBuilding.alt}
+                  fill
+                  sizes="180px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-[rgba(8,8,10,0.15)]" />
+              </div>
+
               {/* orbiting service tags */}
-              <span className="absolute top-2 left-1/2 -translate-x-1/2 pill !py-1.5 !px-3 text-[11px] float-slow">Trademark</span>
-              <span className="absolute bottom-6 -left-2 pill !py-1.5 !px-3 text-[11px] float-slow" style={{ animationDelay: "2s" }}>Patent</span>
-              <span className="absolute bottom-10 -right-3 pill !py-1.5 !px-3 text-[11px] float-slow" style={{ animationDelay: "4s" }}>Copyright</span>
-              {/* floating badge */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
+              <span className="absolute top-6 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
+              <span className="absolute top-1/2 -right-4 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
+
+              {/* floating success-rate badge */}
+              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
                 <span className="gold-text text-lg font-bold font-display">98%</span>
                 <span className="text-xs text-[var(--color-body)]">success rate</span>
               </div>

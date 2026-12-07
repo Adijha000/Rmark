@@ -101,15 +101,18 @@ export default function IndiaPresenceMap() {
                 onFocus={() => setActive(city.name)}
                 onMouseLeave={() => setActive((a) => (a === city.name ? null : a))}
                 onClick={() => setActive((a) => (a === city.name ? null : city.name))}
+                onTouchStart={() => setActive((a) => (a === city.name ? null : city.name))}
                 tabIndex={0}
                 role="button"
                 aria-label={city.name}
               >
+                {/* Enlarged invisible hit-area so hover/tap reliably registers beyond the tiny visible dot */}
+                <circle r={26} fill="transparent" />
                 {(isActive || city.hq) && (
                   <circle r={city.hq ? 20 : 16} fill="url(#pingGlow)" className={city.hq ? "ping-ring-slow" : ""} />
                 )}
                 <circle
-                  r={city.hq ? 8 : 6}
+                  r={city.hq ? 9 : 7}
                   fill={isActive || city.hq ? "var(--color-gold)" : "var(--color-gold-light)"}
                   stroke="var(--color-bg)"
                   strokeWidth="2.5"

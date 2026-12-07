@@ -32,7 +32,7 @@ export default function QuickEnquiry() {
             <ShieldCheck size={16} className="text-[var(--color-gold-light)]" />
             Get a free consultation
           </p>
-          <div className="mt-3.5 flex flex-col sm:flex-row gap-2.5">
+          <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input
               required
               value={form.name}
@@ -47,10 +47,10 @@ export default function QuickEnquiry() {
               placeholder="Phone number"
               className={inputCls}
             />
-            <button type="submit" className="btn btn-gold shrink-0 justify-center">
-              Get Started <ArrowRight size={16} />
-            </button>
           </div>
+          <button type="submit" className="btn btn-gold w-full justify-center mt-2.5">
+            Get Started <ArrowRight size={16} />
+          </button>
           <p className="mt-3 text-xs text-[var(--color-muted)]">
             No obligation. We reply within 2 business hours.
           </p>
