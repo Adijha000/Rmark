@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
-      <section className="relative pt-32 md:pt-44 pb-20 md:pb-28 overflow-hidden">
+      <section className="relative pt-32 md:pt-36 pb-20 md:pb-28 overflow-hidden">
         <GlowOrbs />
 
         <div className="container-x relative grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
@@ -39,7 +39,7 @@ export default function Home() {
                 priority
               />
               {/* floating success-rate badge */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
+              <div className="absolute bottom-[30%] left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap z-10">
                 <span className="gold-text text-lg font-bold font-display">98%</span>
                 <span className="text-xs text-[var(--color-body)]">success rate</span>
               </div>
