@@ -370,6 +370,7 @@ h1, h2, h3, h4, h5 {
   70%, 100% { transform: scale(1.7); opacity: 0; }
 }
 .ping-ring { animation: ping-ring 2.4s cubic-bezier(0,0,.2,1) infinite; }
+.ping-ring-slow { animation: ping-ring 3s cubic-bezier(0,0,.2,1) infinite; transform-origin: center; }
 
 .hide-scrollbar::-webkit-scrollbar { display: none; height: 0; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -9,11 +9,11 @@ import { pageMeta, breadcrumbLd } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Contact TrademarkIndia · Free IP Consultation",
   description:
-    "Talk to TrademarkIndia about trademark, patent, copyright or design registration. Call +91 80807 22422, email info@trademarkindia.co, or message us on WhatsApp.",
+    "Talk to TrademarkIndia about trademark, patent, copyright or design registration. Call +91 93719 37169, email info@trademarkindia.co, or message us on WhatsApp.",
   path: "/contact",
 });
 
-const mapsQuery = encodeURIComponent("Prozone Mall, Chikhalthana, Chhatrapati Sambhajinagar, Maharashtra 431001");
+const mapsQuery = encodeURIComponent("CIDCO Officers Society, Town Centre, Chhatrapati Sambhajinagar, Maharashtra 431001");
 
 export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }];

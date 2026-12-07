@@ -12,6 +12,7 @@ import Testimonials from "@/components/Testimonials";
 import TrustBar from "@/components/TrustBar";
 import CTASection from "@/components/CTASection";
 import Icon from "@/components/Icon";
+import IndiaPresenceMap from "@/components/IndiaPresenceMap";
 import { services, whyChooseUs, howItWorks } from "@/lib/site";
 
 export default function Home() {
@@ -149,6 +150,22 @@ export default function Home() {
           />
           <div className="mt-16">
             <ProcessSteps steps={howItWorks} />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- PRESENCE ACROSS INDIA ---------------- */}
+      <section className="section bg-[var(--color-bg-2)] relative overflow-hidden">
+        <div className="container-x">
+          <SectionHeading
+            center
+            eyebrow="Our presence"
+            title="Wherever your brand"
+            accent="does business, we're there."
+            sub="Headquartered in Maharashtra with active client support across Mumbai, Pune, Nagpur, Delhi and Chennai."
+          />
+          <div className="mt-14">
+            <IndiaPresenceMap />
           </div>
         </div>
       </section>
