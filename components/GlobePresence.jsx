@@ -174,12 +174,12 @@ export default function GlobePresence() {
         .width(host.clientWidth)
         .height(host.clientHeight);
 
-      world.controls().autoRotate = true;
-      world.controls().autoRotateSpeed = 0.4;
+      world.controls().autoRotate = false;
       world.controls().enableZoom = false;
       world.controls().enablePan = false;
 
-      world.pointOfView({ lat: 22, lng: 79, altitude: 2.1 }, 0);
+      // Fixed, zoomed-in view centered on India — no auto-rotation.
+      world.pointOfView({ lat: 22, lng: 79, altitude: 1.3 }, 0);
 
       // Ctrl/Cmd + scroll → zoom via altitude; plain scroll left for the page.
       const canvas = host.querySelector("canvas");
