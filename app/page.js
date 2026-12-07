@@ -16,15 +16,61 @@ import Icon from "@/components/Icon";
 import IndiaGlobe from "@/components/IndiaGlobe";
 import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks, team } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export default function Home() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
-      <section className="relative pt-32 md:pt-44 pb-20 md:pb-28 overflow-hidden">
+      {/* Full-bleed photographic backdrop with the Lady Justice statue overlapping
+          on the left, headline/CTA block anchored right — matches the reference
+          composition the client supplied. */}
+      <section className="relative pt-36 md:pt-44 pb-16 md:pb-24 overflow-hidden min-h-[640px] md:min-h-[780px] flex items-center">
+        {/* background photo, darkened and blurred for text legibility */}
+        <div className="absolute inset-0">
+          <Image
+            src={images.officeMeeting.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center scale-105"
+            style={{ filter: "blur(2px) saturate(0.7)" }}
+            priority
+            aria-hidden
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, rgba(8,8,10,0.97) 0%, rgba(8,8,10,0.93) 28%, rgba(8,8,10,0.74) 48%, rgba(8,8,10,0.55) 64%, rgba(8,8,10,0.82) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, var(--color-bg) 0%, transparent 18%, transparent 82%, var(--color-bg) 100%)" }} />
+        </div>
         <GlowOrbs />
-        <div className="container-x grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-          <div className="lg:col-span-7">
+
+        <div className="container-x relative grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+          {/* Lady Justice — dramatic statue photography, anchors the brand's legal credibility */}
+          <Reveal delay={120} variant="scale" className="order-2 lg:order-1 lg:col-span-5 relative mx-auto w-full max-w-[420px]">
+            <div className="relative aspect-[560/900] w-full">
+              {/* ambient gold glow behind the statue */}
+              <div className="absolute -inset-10 rounded-[3rem]" style={{ background: "radial-gradient(55% 65% at 50% 40%, rgba(212,175,55,0.3), transparent 72%)", filter: "blur(36px)" }} />
+              <Image
+                src="/images/lady-justice-statue.png"
+                alt="Statue of Lady Justice holding the scales of justice, representing TrademarkIndia's legal protection"
+                fill
+                sizes="(min-width: 1024px) 420px, 78vw"
+                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+                priority
+              />
+              {/* orbiting service tags */}
+              <span className="absolute top-10 -left-2 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
+              <span className="absolute top-1/3 -right-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
+              <span className="absolute bottom-24 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "4s" }}>Copyright</span>
+
+              {/* floating success-rate badge */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
+                <span className="gold-text text-lg font-bold font-display">98%</span>
+                <span className="text-xs text-[var(--color-body)]">success rate</span>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="order-1 lg:order-2 lg:col-span-7">
             <Reveal variant="up">
               <span className="pill"><ShieldCheck size={14} /> 12+ years · 8,500+ trademarks filed</span>
             </Reveal>
@@ -55,32 +101,6 @@ export default function Home() {
               <QuickEnquiry />
             </Reveal>
           </div>
-
-          {/* Lady Justice — dramatic statue photography, anchors the brand's legal credibility */}
-          <Reveal delay={220} variant="scale" className="lg:col-span-5 relative mx-auto w-full max-w-[420px]">
-            <div className="relative aspect-[560/900] w-full">
-              {/* ambient gold glow behind the statue */}
-              <div className="absolute -inset-10 rounded-[3rem]" style={{ background: "radial-gradient(55% 65% at 50% 40%, rgba(212,175,55,0.3), transparent 72%)", filter: "blur(36px)" }} />
-              <Image
-                src="/images/lady-justice-statue.png"
-                alt="Statue of Lady Justice holding the scales of justice, representing TrademarkIndia's legal protection"
-                fill
-                sizes="(min-width: 1024px) 420px, 78vw"
-                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
-                priority
-              />
-              {/* orbiting service tags */}
-              <span className="absolute top-10 -left-2 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
-              <span className="absolute top-1/3 -right-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
-              <span className="absolute bottom-24 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "4s" }}>Copyright</span>
-
-              {/* floating success-rate badge */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
-                <span className="gold-text text-lg font-bold font-display">98%</span>
-                <span className="text-xs text-[var(--color-body)]">success rate</span>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
