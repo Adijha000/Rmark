@@ -13,7 +13,7 @@ import Testimonials from "@/components/Testimonials";
 import TrustBar from "@/components/TrustBar";
 import CTASection from "@/components/CTASection";
 import Icon from "@/components/Icon";
-import IndiaMap3D from "@/components/IndiaMap3D";
+import GlobePresence from "@/components/GlobePresence";
 import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks, team } from "@/lib/site";
 
@@ -207,7 +207,7 @@ export default function Home() {
             sub="Headquartered in Maharashtra with active client support across Mumbai, Pune, Nagpur, Delhi and Chennai."
           />
           <div className="mt-14">
-            <IndiaMap3D />
+            <GlobePresence />
           </div>
         </div>
       </section>
