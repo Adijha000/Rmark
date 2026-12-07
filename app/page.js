@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import CTAButton from "@/components/CTAButton";
@@ -15,6 +16,7 @@ import Icon from "@/components/Icon";
 import IndiaPresenceMap from "@/components/IndiaPresenceMap";
 import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks } from "@/lib/site";
+import { images } from "@/lib/images";
 
 export default function Home() {
   return (
@@ -71,9 +73,20 @@ export default function Home() {
                 </defs>
               </svg>
               <div className="absolute inset-6 rounded-full border border-[rgba(212,175,55,0.18)] spin-rev" />
-              {/* inner glass disc with monogram */}
-              <div className="relative w-[62%] h-[62%] rounded-full grid place-items-center glass">
-                <LogoMark className="w-[58%] h-[58%]" />
+              {/* inner disc: real client-work photography, not a stock illustration */}
+              <div className="relative w-[62%] h-[62%] rounded-full overflow-hidden glass">
+                <Image
+                  src={images.officeMeeting.src}
+                  alt={images.officeMeeting.alt}
+                  fill
+                  sizes="(min-width: 768px) 248px, 198px"
+                  className="object-cover"
+                  priority
+                />
+                <div className="absolute inset-0" style={{ background: "radial-gradient(circle, transparent 55%, rgba(8,8,10,0.55) 100%)" }} />
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.4)]">
+                  <LogoMark className="w-5 h-5" />
+                </div>
               </div>
               {/* orbiting service tags */}
               <span className="absolute top-2 left-1/2 -translate-x-1/2 pill !py-1.5 !px-3 text-[11px] float-slow">Trademark</span>
@@ -160,6 +173,15 @@ export default function Home() {
 
       {/* ---------------- PRESENCE ACROSS INDIA ---------------- */}
       <section className="section bg-[var(--color-bg-2)] relative overflow-hidden">
+        <Image
+          src={images.mumbaiSkyline.src}
+          alt={images.mumbaiSkyline.alt}
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.08]"
+          aria-hidden
+        />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--color-bg-2), rgba(12,12,15,0.85) 40%, var(--color-bg-2))" }} />
         <div className="container-x">
           <SectionHeading
             center

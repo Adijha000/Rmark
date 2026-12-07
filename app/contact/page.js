@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { company } from "@/lib/site";
+import { images } from "@/lib/images";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -38,6 +40,16 @@ export default function ContactPage() {
         <div className="container-x grid lg:grid-cols-12 gap-10">
           {/* Info */}
           <div className="lg:col-span-5 space-y-4">
+            <Reveal className="relative rounded-2xl overflow-hidden h-40 border border-[var(--color-line)]">
+              <Image
+                src={images.documentReview.src}
+                alt={images.documentReview.alt}
+                fill
+                sizes="(min-width: 1024px) 460px, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(8,8,10,0.75), transparent 60%)" }} />
+            </Reveal>
             {items.map(([Ic, label, value, href], i) => (
               <Reveal key={label} delay={i * 70} className="card p-5 flex items-start gap-4">
                 <span className="w-11 h-11 shrink-0 rounded-xl bg-[var(--color-gold-tint)] grid place-items-center text-[var(--color-gold-deep)]">

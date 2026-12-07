@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Target, Eye, Heart } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import PageHero from "@/components/PageHero";
@@ -9,6 +10,7 @@ import Icon from "@/components/Icon";
 import CTASection from "@/components/CTASection";
 import JsonLd from "@/components/JsonLd";
 import { whyChooseUs } from "@/lib/site";
+import { images } from "@/lib/images";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -35,15 +37,26 @@ export default function AboutPage() {
       <section className="pb-8">
         <div className="container-x grid lg:grid-cols-12 gap-14 items-center">
           <Reveal variant="left" className="lg:col-span-6">
-            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-3xl overflow-hidden grad-border grid place-items-center">
-              <div className="absolute inset-0 pulse-glow" style={{ background: "radial-gradient(circle at 50% 35%, rgba(212,175,55,0.18), transparent 60%)" }} />
-              <span className="absolute -top-10 -right-6 font-serif italic text-[16rem] leading-none text-[rgba(212,175,55,0.06)] select-none">®</span>
-              <div className="relative text-center px-8">
-                <LogoMark className="w-24 h-24 mx-auto" />
-                <p className="mt-6 font-display font-bold text-2xl">
-                  <span className="text-[var(--color-ink)]">TrademarkIndia</span><span className="gold-text">.co</span>
-                </p>
-                <p className="mt-2 text-sm text-[var(--color-muted)]">Protecting your brand, securing your future.</p>
+            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-3xl overflow-hidden grad-border">
+              <Image
+                src={images.officeMeeting.src}
+                alt={images.officeMeeting.alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(190deg, transparent 45%, rgba(8,8,10,0.92) 100%)" }} />
+              <span className="absolute -top-6 -right-4 font-serif italic text-[9rem] leading-none text-[rgba(212,175,55,0.1)] select-none">®</span>
+              <div className="absolute inset-x-0 bottom-0 px-7 pb-7 flex items-center gap-3">
+                <span className="w-11 h-11 shrink-0 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.4)]">
+                  <LogoMark className="w-6 h-6" />
+                </span>
+                <div>
+                  <p className="font-display font-bold text-lg leading-tight">
+                    <span className="text-[var(--color-ink)]">TrademarkIndia</span><span className="gold-text">.co</span>
+                  </p>
+                  <p className="text-xs text-[var(--color-muted)]">Protecting your brand, securing your future.</p>
+                </div>
               </div>
             </div>
           </Reveal>
