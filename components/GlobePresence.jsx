@@ -168,8 +168,8 @@ export default function GlobePresence() {
         .arcStroke(0.32)
         .arcAltitude(0.25)
         .onPointClick((d) => {
-          setActive(d.id);
-          world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.8 }, 1000);
+          setActive((prev) => (prev === d.id ? null : d.id));
+          world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 0.55 }, 1000);
         })
         .width(host.clientWidth)
         .height(host.clientHeight);
@@ -205,9 +205,13 @@ export default function GlobePresence() {
 
       globeApiRef.current = {
         focus: (id) => {
+          if (!id) {
+            world.pointOfView({ lat: 22, lng: 79, altitude: 1.7 }, 1000);
+            return;
+          }
           const loc = LOCATIONS.find((l) => l.id === id);
           if (!loc) return;
-          world.pointOfView({ lat: loc.lat, lng: loc.lng, altitude: 1.8 }, 1000);
+          world.pointOfView({ lat: loc.lat, lng: loc.lng, altitude: 0.55 }, 1000);
         },
       };
 

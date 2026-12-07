@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
@@ -72,7 +73,7 @@ export default function ContactPage() {
                 rel="noreferrer"
                 className="btn btn-gold w-full justify-center"
               >
-                <MessageCircle size={18} /> Chat on WhatsApp
+                <WhatsAppIcon size={18} /> Chat on WhatsApp
               </a>
             </Reveal>
           </div>

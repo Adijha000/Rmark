@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send, Phone } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
 import { getResponse, greeting, suggestions } from "@/lib/chatbot";
 import { LogoMark } from "./Logo";
 import { company } from "@/lib/site";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const WA = (text) =>
   `https://wa.me/${company.phoneRaw}?text=${encodeURIComponent(text || "Hi TrademarkIndia, I would like to know more about your IP services.")}`;
@@ -86,7 +87,7 @@ export default function ChatWidget() {
                       rel="noreferrer"
                       className="mt-2.5 btn btn-gold !py-2 !px-3.5 !text-[13px] w-full justify-center"
                     >
-                      <Phone size={14} /> Chat on WhatsApp
+                      <WhatsAppIcon size={14} /> Chat on WhatsApp
                     </a>
                   )}
                 </div>

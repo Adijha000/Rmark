@@ -1,6 +1,7 @@
 "use client";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
 import { company } from "@/lib/site";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 // Persistent click-to-call / WhatsApp bar for mobile — the fastest path to a
 // lead when someone is browsing on their phone. Desktop already has CTAs in
@@ -21,7 +22,7 @@ export default function StickyMobileCTA() {
         className="flex items-center justify-center gap-2 py-3.5 text-sm font-semibold"
         style={{ color: "#161200", background: "linear-gradient(100deg, var(--color-gold-light), var(--color-gold))" }}
       >
-        <MessageCircle size={16} /> WhatsApp
+        <WhatsAppIcon size={16} /> WhatsApp
       </a>
     </div>
   );

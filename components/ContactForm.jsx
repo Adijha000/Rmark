@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Send, Phone, CheckCircle2 } from "lucide-react";
+import { Phone, CheckCircle2 } from "lucide-react";
 import { services, company } from "@/lib/site";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -58,7 +59,7 @@ export default function ContactForm() {
         <textarea rows={4} value={form.message} onChange={update("message")} className={inputCls} placeholder="Tell us a little about your brand or invention…" />
       </Field>
       <button type="submit" className="btn btn-gold w-full justify-center">
-        <Send size={16} /> Send via WhatsApp
+        <WhatsAppIcon size={16} /> Send via WhatsApp
       </button>
       <p className="text-xs text-[var(--color-muted)] text-center flex items-center justify-center gap-1.5">
         <Phone size={13} /> Prefer to call? {company.phone}
