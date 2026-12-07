@@ -15,7 +15,7 @@ import CTASection from "@/components/CTASection";
 import Icon from "@/components/Icon";
 import IndiaPresenceMap from "@/components/IndiaPresenceMap";
 import QuickEnquiry from "@/components/QuickEnquiry";
-import { services, whyChooseUs, howItWorks } from "@/lib/site";
+import { services, whyChooseUs, howItWorks, team } from "@/lib/site";
 import { images } from "@/lib/images";
 
 export default function Home() {
@@ -168,6 +168,36 @@ export default function Home() {
           <div className="mt-16">
             <ProcessSteps steps={howItWorks} />
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- TEAM ---------------- */}
+      <section className="section">
+        <div className="container-x">
+          <SectionHeading
+            center
+            eyebrow="Who you'll work with"
+            title="A focused team, not a"
+            accent="call centre."
+            sub="Every matter is handled by a specialist who knows IP, not a generalist reading from a script."
+          />
+          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {team.map(([role, bio, initials], i) => (
+              <Reveal key={role} delay={i * 90} variant="up" className="card card-hover p-6 text-center">
+                <span
+                  className="mx-auto w-16 h-16 rounded-full grid place-items-center font-display font-bold text-xl text-[#161200]"
+                  style={{ background: "linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep))", boxShadow: "0 0 24px -8px rgba(212,175,55,0.6)" }}
+                >
+                  {initials}
+                </span>
+                <h3 className="mt-4 text-sm font-semibold text-[var(--color-ink)]">{role}</h3>
+                <p className="mt-2 text-xs text-[var(--color-body)] leading-relaxed">{bio}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-10 text-center">
+            <CTAButton href="/team" variant="ghost" icon="ArrowRight">Meet the full team</CTAButton>
+          </Reveal>
         </div>
       </section>
 
