@@ -96,10 +96,10 @@ export default function Home() {
               { icon: "Mail", title: "Contact Us", desc: "Talk to our IP team today.", href: "/contact" },
             ].map(({ icon, title, desc, href }, i) => (
               <Reveal key={title} delay={i * 80} variant="up">
-                <CTAButton href={href} variant="ghost" className="!flex-col !items-start !gap-0 !p-0 h-auto w-full text-left">
+                <CTAButton href={href} variant="ghost" className="!flex-col !items-start !gap-0 !p-0 !whitespace-normal !overflow-visible h-auto w-full text-left">
                   <span className="chip w-11 h-11 mb-4"><Icon name={icon} size={20} /></span>
-                  <h3 className="text-[var(--color-ink)] font-semibold text-base border-b border-[var(--color-gold-deep)] pb-2 mb-2 inline-block">{title}</h3>
-                  <p className="text-sm text-[var(--color-body)] leading-snug">{desc}</p>
+                  <h3 className="text-[var(--color-ink)] font-semibold text-base border-b border-[var(--color-gold-deep)] pb-2 mb-2 inline-block whitespace-normal">{title}</h3>
+                  <p className="text-sm text-[var(--color-body)] leading-snug whitespace-normal">{desc}</p>
                 </CTAButton>
               </Reveal>
             ))}
