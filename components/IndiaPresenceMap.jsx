@@ -13,16 +13,24 @@ const project = (lon, lat) => [
   PAD + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * PLOT_H,
 ];
 
-// Stylised national outline, built from real lat/long anchor points along
-// India's actual border and coastline (Kashmir, the Himalayan frontier, the
-// northeast appendage, the eastern and western coasts, Kanyakumari and the
-// Gujarat/Kutch bulge) via the same projection as the city markers, so the
-// silhouette and the markers always agree with each other.
+// Real national outline, traced clockwise from real lat/long anchor points
+// along India's actual land border and coastline — Kashmir and the Himalayan
+// frontier, the Arunachal/Myanmar northeast, the Bangladesh "chicken neck",
+// the full Bay of Bengal coast down to Kanyakumari, the Arabian Sea coast
+// back up through Kerala, Karnataka, Goa and Maharashtra, the Gujarat/Kutch
+// bulge, and the Pakistan border home to Kashmir — via the same projection
+// as the city markers, so the silhouette and the markers always agree.
 const BORDER_POINTS = [
-  [74, 37], [77, 33], [81, 30.5], [87, 27], [89, 27.5], [89, 26],
-  [95, 27], [97, 29], [94, 24], [92.7, 22.5], [88.5, 22], [88.8, 21.6],
-  [86.7, 20], [84, 17], [80.3, 13.2], [79, 8.1], [76, 10], [74, 15],
-  [72.8, 19], [70, 21], [69, 23.5], [70, 24.5], [70.5, 28], [74, 32],
+  [77.0, 35.5], [78.5, 34.5], [79.5, 33.3], [81.0, 30.9], [83.0, 29.8],
+  [85.2, 28.2], [88.1, 27.9], [88.9, 27.2], [89.5, 26.8], [91.5, 27.8],
+  [94.0, 29.0], [97.1, 28.3], [96.4, 26.6], [95.0, 24.9], [93.3, 22.9],
+  [92.3, 22.2], [91.9, 23.7], [91.4, 24.3], [89.9, 25.3], [88.9, 25.2],
+  [88.2, 24.5], [88.6, 23.0], [88.9, 22.2], [87.5, 21.6], [86.7, 20.6],
+  [85.0, 19.3], [83.9, 18.3], [82.2, 16.9], [80.3, 15.8], [80.3, 13.1],
+  [79.8, 11.9], [79.3, 10.3], [77.5, 8.2], [76.4, 8.9], [75.3, 10.5],
+  [74.8, 12.5], [73.9, 14.8], [72.9, 17.0], [72.7, 20.0], [70.5, 20.8],
+  [69.6, 22.4], [68.2, 23.7], [70.2, 24.4], [70.0, 26.0], [71.0, 28.0],
+  [73.5, 30.0], [74.5, 32.3], [74.0, 33.5], [76.0, 34.8],
 ];
 const INDIA_PATH = BORDER_POINTS.map(([lon, lat], i) => `${i === 0 ? "M" : "L"} ${project(lon, lat).map((n) => n.toFixed(1)).join(" ")}`).join(" ") + " Z";
 

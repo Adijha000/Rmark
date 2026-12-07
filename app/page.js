@@ -57,50 +57,26 @@ export default function Home() {
             </Reveal>
           </div>
 
-          {/* Editorial photo composition */}
-          <Reveal delay={220} variant="scale" className="lg:col-span-5 relative mx-auto w-full max-w-[440px]">
-            <div className="relative aspect-[4/5] w-full">
-              {/* ambient glow */}
-              <div className="absolute -inset-6 rounded-[2rem]" style={{ background: "radial-gradient(60% 60% at 50% 35%, rgba(212,175,55,0.28), transparent 72%)", filter: "blur(30px)" }} />
-
-              {/* main framed portrait */}
-              <div className="absolute inset-0 rounded-[1.75rem] overflow-hidden grad-border shadow-2xl">
-                <Image
-                  src={images.heroPortrait.src}
-                  alt={images.heroPortrait.alt}
-                  fill
-                  sizes="(min-width: 1024px) 440px, 80vw"
-                  className="object-cover"
-                  priority
-                />
-                <div className="absolute inset-0" style={{ background: "linear-gradient(185deg, transparent 55%, rgba(8,8,10,0.75) 100%)" }} />
-                {/* logo chip, bottom-left of the main image */}
-                <div className="absolute bottom-5 left-5 w-11 h-11 rounded-full grid place-items-center bg-[var(--color-bg)] border border-[rgba(212,175,55,0.45)]">
-                  <LogoMark className="w-6 h-6" />
-                </div>
-                <p className="absolute bottom-6 left-20 right-5 text-sm text-white/90 font-medium">
-                  Trusted counsel for founders &amp; brands
-                </p>
-              </div>
-
-              {/* secondary accent photo, overlapping top-right */}
-              <div className="absolute -top-8 -right-8 w-[42%] aspect-square rounded-2xl overflow-hidden border-2 border-[var(--color-bg)] shadow-xl float-slow hidden sm:block">
-                <Image
-                  src={images.heroBuilding.src}
-                  alt={images.heroBuilding.alt}
-                  fill
-                  sizes="180px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-[rgba(8,8,10,0.15)]" />
-              </div>
-
+          {/* Lady Justice — dramatic statue photography, anchors the brand's legal credibility */}
+          <Reveal delay={220} variant="scale" className="lg:col-span-5 relative mx-auto w-full max-w-[420px]">
+            <div className="relative aspect-[560/900] w-full">
+              {/* ambient gold glow behind the statue */}
+              <div className="absolute -inset-10 rounded-[3rem]" style={{ background: "radial-gradient(55% 65% at 50% 40%, rgba(212,175,55,0.3), transparent 72%)", filter: "blur(36px)" }} />
+              <Image
+                src="/images/lady-justice-statue.png"
+                alt="Statue of Lady Justice holding the scales of justice, representing TrademarkIndia's legal protection"
+                fill
+                sizes="(min-width: 1024px) 420px, 78vw"
+                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
+                priority
+              />
               {/* orbiting service tags */}
-              <span className="absolute top-6 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
-              <span className="absolute top-1/2 -right-4 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
+              <span className="absolute top-10 -left-2 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
+              <span className="absolute top-1/3 -right-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
+              <span className="absolute bottom-24 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "4s" }}>Copyright</span>
 
               {/* floating success-rate badge */}
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
                 <span className="gold-text text-lg font-bold font-display">98%</span>
                 <span className="text-xs text-[var(--color-body)]">success rate</span>
               </div>
@@ -109,9 +85,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- TRUST BAR ---------------- */}
+      {/* ---------------- QUICK LINKS STRIP ---------------- */}
       <section className="border-y border-[var(--color-line)] bg-[var(--color-bg-2)]">
-        <div className="container-x py-6">
+        <div className="container-x py-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 divide-x divide-[var(--color-line)]">
+            {[
+              { icon: "Scale", title: "Our Services", desc: "IP solutions for every brand.", href: "/services" },
+              { icon: "Building2", title: "About Us", desc: "Learn about our firm and values.", href: "/about" },
+              { icon: "TrendingUp", title: "Success Stories", desc: "8,500+ trademarks filed to date.", href: "/about" },
+              { icon: "Mail", title: "Contact Us", desc: "Talk to our IP team today.", href: "/contact" },
+            ].map(({ icon, title, desc, href }, i) => (
+              <Reveal key={title} delay={i * 80} variant="up">
+                <CTAButton href={href} variant="ghost" className="!flex-col !items-start !gap-0 !p-0 h-auto w-full text-left">
+                  <span className="chip w-11 h-11 mb-4"><Icon name={icon} size={20} /></span>
+                  <h3 className="text-[var(--color-ink)] font-semibold text-base border-b border-[var(--color-gold-deep)] pb-2 mb-2 inline-block">{title}</h3>
+                  <p className="text-sm text-[var(--color-body)] leading-snug">{desc}</p>
+                </CTAButton>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- TRUST BAR ---------------- */}
+      <section className="bg-[var(--color-bg-2)]">
+        <div className="container-x pb-6">
           <p className="text-center text-xs uppercase tracking-[0.25em] text-[var(--color-muted)] mb-4">Trusted by businesses of every size</p>
           <TrustBar />
         </div>
@@ -149,6 +147,16 @@ export default function Home() {
             <div className="mt-10">
               <StatStrip cols={2} />
             </div>
+            <Reveal delay={160} variant="up" className="mt-8 rounded-2xl overflow-hidden grad-border relative aspect-[16/10] hidden sm:block">
+              <Image
+                src="/images/trademark-stamp.png"
+                alt="Registered trademark stamp being pressed onto a document"
+                fill
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(8,8,10,0.6), transparent 50%)" }} />
+            </Reveal>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
             {whyChooseUs.map(([icon, title, desc], i) => (
