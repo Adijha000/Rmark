@@ -38,11 +38,6 @@ export default function Home() {
                 className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
                 priority
               />
-              {/* orbiting service tags */}
-              <span className="absolute top-10 -left-2 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]">Trademark</span>
-              <span className="absolute top-1/3 -right-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "2s" }}>Patent</span>
-              <span className="absolute bottom-24 -left-3 pill !py-1.5 !px-3 text-[11px] float-slow bg-[var(--color-bg)]" style={{ animationDelay: "4s" }}>Copyright</span>
-
               {/* floating success-rate badge */}
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 glass !rounded-full px-5 py-2.5 shadow-xl flex items-center gap-2 whitespace-nowrap">
                 <span className="gold-text text-lg font-bold font-display">98%</span>
