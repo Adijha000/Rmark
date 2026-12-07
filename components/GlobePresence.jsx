@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { MapPin, Loader2 } from "lucide-react";
 
+const GLOBE_SCRIPT_SRC = "https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js";
 const EARTH_IMG = "https://unpkg.com/three-globe/example/img/earth-dark.jpg";
 const BUMP_IMG = "https://unpkg.com/three-globe/example/img/earth-topology.png";
 const SKY_IMG = "https://unpkg.com/three-globe/example/img/night-sky.png";
@@ -71,13 +72,30 @@ const LOCATIONS = [
   },
 ];
 
-function preloadImage(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(true);
-    img.onerror = () => resolve(false);
-    img.src = src;
+// Loads the globe.gl UMD bundle from unpkg exactly once, however many
+// components on the page need it, and resolves once window.Globe exists.
+let globeScriptPromise = null;
+function loadGlobeScript() {
+  if (typeof window === "undefined") return Promise.reject(new Error("no window"));
+  if (window.Globe) return Promise.resolve(window.Globe);
+  if (globeScriptPromise) return globeScriptPromise;
+
+  globeScriptPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${GLOBE_SCRIPT_SRC}"]`);
+    const onLoad = () => (window.Globe ? resolve(window.Globe) : reject(new Error("Globe not defined")));
+    if (existing) {
+      existing.addEventListener("load", onLoad);
+      existing.addEventListener("error", reject);
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = GLOBE_SCRIPT_SRC;
+    script.async = true;
+    script.onload = onLoad;
+    script.onerror = reject;
+    document.head.appendChild(script);
   });
+  return globeScriptPromise;
 }
 
 export default function GlobePresence() {
@@ -100,11 +118,7 @@ export default function GlobePresence() {
     async function init() {
       let GlobeCtor;
       try {
-        const mod = await import("globe.gl");
-        GlobeCtor = mod.default;
-        // textures are fetched by the globe itself, but we preload the base
-        // earth texture so the loading state reflects something real
-        await preloadImage(EARTH_IMG);
+        GlobeCtor = await loadGlobeScript();
       } catch (e) {
         if (!cancelled) setError(true);
         return;
@@ -112,7 +126,7 @@ export default function GlobePresence() {
       if (cancelled) return;
 
       const host = hostRef.current;
-      if (!host) return;
+      if (!host || !GlobeCtor) return;
 
       const hq = LOCATIONS.find((l) => l.hq);
       const arcs = LOCATIONS.filter((l) => !l.hq).map((l) => ({
@@ -120,6 +134,7 @@ export default function GlobePresence() {
         startLng: hq.lng,
         endLat: l.lat,
         endLng: l.lng,
+        color: ["rgba(212,175,55,0.75)", "rgba(212,175,55,0.08)"],
       }));
 
       const world = GlobeCtor()(host)
@@ -128,14 +143,14 @@ export default function GlobePresence() {
         .backgroundImageUrl(SKY_IMG)
         .showAtmosphere(true)
         .atmosphereColor("#d4af37")
-        .atmosphereAltitude(0.2)
+        .atmosphereAltitude(0.18)
         .pointsData(LOCATIONS)
         .pointLat("lat")
         .pointLng("lng")
         .pointColor((d) => (d.hq ? COLORS.hq : COLORS.office))
         .pointRadius((d) => (d.hq ? 0.6 : 0.36))
         .pointAltitude(0.012)
-        .pointLabel((d) => `<div style="font:600 11px sans-serif;color:#fff;">${d.name}</div>`)
+        .pointLabel("")
         .labelsData(LOCATIONS)
         .labelLat("lat")
         .labelLng("lng")
@@ -146,7 +161,7 @@ export default function GlobePresence() {
         .labelAltitude(0.013)
         .labelResolution(2)
         .arcsData(arcs)
-        .arcColor(() => ["rgba(212,175,55,0.75)", "rgba(212,175,55,0.1)"])
+        .arcColor("color")
         .arcDashLength(0.4)
         .arcDashGap(2)
         .arcDashAnimateTime(2000)
@@ -155,7 +170,9 @@ export default function GlobePresence() {
         .onPointClick((d) => {
           setActive(d.id);
           world.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.8 }, 1000);
-        });
+        })
+        .width(host.clientWidth)
+        .height(host.clientHeight);
 
       world.controls().autoRotate = true;
       world.controls().autoRotateSpeed = 0.4;
@@ -169,9 +186,9 @@ export default function GlobePresence() {
       const onWheel = (e) => {
         if (!(e.ctrlKey || e.metaKey)) return;
         e.preventDefault();
+        const dir = e.deltaY > 0 ? 1.08 : 0.93;
         const pov = world.pointOfView();
-        const next = Math.min(4, Math.max(0.8, pov.altitude + e.deltaY * 0.0015));
-        world.pointOfView({ altitude: next }, 0);
+        world.pointOfView({ ...pov, altitude: Math.min(4, Math.max(0.8, pov.altitude * dir)) }, 150);
       };
       canvas?.addEventListener("wheel", onWheel, { passive: false });
 
