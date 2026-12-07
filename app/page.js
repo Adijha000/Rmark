@@ -13,10 +13,9 @@ import Testimonials from "@/components/Testimonials";
 import TrustBar from "@/components/TrustBar";
 import CTASection from "@/components/CTASection";
 import Icon from "@/components/Icon";
-import IndiaPresenceMap from "@/components/IndiaPresenceMap";
+import IndiaGlobe from "@/components/IndiaGlobe";
 import QuickEnquiry from "@/components/QuickEnquiry";
 import { services, whyChooseUs, howItWorks, team } from "@/lib/site";
-import { images } from "@/lib/images";
 
 export default function Home() {
   return (
@@ -147,16 +146,6 @@ export default function Home() {
             <div className="mt-10">
               <StatStrip cols={2} />
             </div>
-            <Reveal delay={160} variant="up" className="mt-8 rounded-2xl overflow-hidden grad-border relative aspect-[16/10] hidden sm:block">
-              <Image
-                src="/images/trademark-stamp.png"
-                alt="Registered trademark stamp being pressed onto a document"
-                fill
-                sizes="(min-width: 1024px) 420px, 90vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(8,8,10,0.6), transparent 50%)" }} />
-            </Reveal>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
             {whyChooseUs.map(([icon, title, desc], i) => (
@@ -218,16 +207,19 @@ export default function Home() {
 
       {/* ---------------- PRESENCE ACROSS INDIA ---------------- */}
       <section className="section bg-[var(--color-bg-2)] relative overflow-hidden">
-        <Image
-          src={images.mumbaiSkyline.src}
-          alt={images.mumbaiSkyline.alt}
-          fill
-          sizes="100vw"
-          className="object-cover opacity-[0.08]"
-          aria-hidden
-        />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--color-bg-2), rgba(12,12,15,0.85) 40%, var(--color-bg-2))" }} />
-        <div className="container-x">
+        {/* decorative backdrop: India rendered as its landmark monuments, in the site's gold palette */}
+        <div className="absolute inset-x-0 top-0 h-[560px] flex justify-center pointer-events-none select-none">
+          <Image
+            src="/images/india-monument-gold.png"
+            alt=""
+            width={900}
+            height={820}
+            className="object-contain opacity-[0.16] w-[min(900px,92vw)] h-auto -mt-6"
+            aria-hidden
+          />
+        </div>
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--color-bg-2) 0%, transparent 28%, transparent 55%, var(--color-bg-2) 92%)" }} />
+        <div className="container-x relative">
           <SectionHeading
             center
             eyebrow="Our presence"
@@ -236,7 +228,7 @@ export default function Home() {
             sub="Headquartered in Maharashtra with active client support across Mumbai, Pune, Nagpur, Delhi and Chennai."
           />
           <div className="mt-14">
-            <IndiaPresenceMap />
+            <IndiaGlobe />
           </div>
         </div>
       </section>
