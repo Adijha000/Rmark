@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
+import PageIntro from "@/components/PageIntro";
 import ScrollProgress from "@/components/ScrollProgress";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd, SITE_URL } from "@/lib/seo";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }) {
       <body>
         <JsonLd data={organizationLd()} />
         <ScrollProgress />
+        <PageIntro />
         <Navbar />
         <main className="pb-[52px] lg:pb-0">{children}</main>
         <Footer />
